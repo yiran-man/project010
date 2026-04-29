@@ -29,6 +29,7 @@ class Game {
         
         this.pendingElimination = null;
         this.eliminationPhase = 'none';
+        this.animationStartTime = 0;
     }
 
     /**
@@ -90,6 +91,10 @@ class Game {
         this.shotsCount = 0;
         this.shotsSinceDrop = 0;
         
+        this.pendingElimination = null;
+        this.eliminationPhase = 'none';
+        this.animationStartTime = 0;
+        
         Levels.generateLevel(level, this.gridManager);
         this.bubbleManager.initialize(this.gridManager);
         
@@ -114,6 +119,11 @@ class Game {
                 this.score = restored.score;
                 this.shotsCount = restored.shotsCount;
             }
+            
+            this.pendingElimination = null;
+            this.eliminationPhase = 'none';
+            this.animationStartTime = 0;
+            
             this.bubbleManager.initialize(this.gridManager);
             
             this.state = GameState.PLAYING;
@@ -247,14 +257,14 @@ class Game {
             const result = this.eliminationManager.executeEliminationAndFall(col, row);
             
             if (result.eliminated > 0) {
-                const centerX = this.gridManager.getBubble(col, row)?.x || 
-                    Utils.gridToCanvas(col, row).x;
-                const centerY = this.gridManager.getBubble(col, row)?.y ||
-                    Utils.gridToCanvas(col, row).y;
+                const pos = Utils.gridToCanvas(col, row);
+                const centerX = pos.x;
+                const centerY = pos.y;
                 
-                this.renderer.createPopParticles(centerX, centerY, 
-                    this.gridManager.getBubble(col, row)?.color || CONFIG.COLORS[0], 
-                    result.eliminated * 5);
+                const eliminatedBubble = result.eliminatedBubbles?.[0];
+                const color = eliminatedBubble?.color || CONFIG.COLORS[0];
+                
+                this.renderer.createPopParticles(centerX, centerY, color, result.eliminated * 5);
                 
                 const scoreGain = this.eliminationManager.calculateScore(
                     result.eliminated, result.dropped
@@ -265,11 +275,19 @@ class Game {
                     this.renderer.createScorePopup(centerX, centerY, scoreGain);
                 }
                 
-                this.pendingElimination.phase = 'complete';
+                this.pendingElimination.phase = 'animate';
                 this.eliminationPhase = 'animate';
+                this.animationStartTime = performance.now();
                 
                 this.updateUI();
             } else {
+                this.finishElimination();
+            }
+        } else if (phase === 'animate') {
+            const animationDuration = 400;
+            const elapsed = performance.now() - this.animationStartTime;
+            
+            if (elapsed >= animationDuration) {
                 this.finishElimination();
             }
         }
