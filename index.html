@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泡泡龙</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen active">
+            <h1>泡泡龙</h1>
+            <p class="subtitle">经典消除游戏</p>
+            <div class="menu-buttons">
+                <button id="start-btn" class="btn primary">开始游戏</button>
+                <button id="continue-btn" class="btn secondary" style="display: none;">继续游戏</button>
+                <button id="level-select-btn" class="btn secondary">选择关卡</button>
+            </div>
+            <div class="instructions">
+                <h3>游戏说明</h3>
+                <p>• 鼠标控制方向，点击发射泡泡</p>
+                <p>• 3个或以上同色连通泡泡消除</p>
+                <p>• 每发射5个泡泡，整体下移一行</p>
+                <p>• 泡泡触底则游戏结束</p>
+            </div>
+        </div>
+
+        <!-- 关卡选择界面 -->
+        <div id="level-screen" class="screen">
+            <h1>选择关卡</h1>
+            <div class="level-grid" id="level-grid">
+                <!-- 动态生成关卡按钮 -->
+            </div>
+            <button id="back-btn" class="btn secondary">返回</button>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="label">关卡</span>
+                        <span class="value" id="level-display">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">分数</span>
+                        <span class="value" id="score-display">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">剩余</span>
+                        <span class="value" id="shots-display">0</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button id="pause-btn" class="btn small">暂停</button>
+                    <button id="restart-btn" class="btn small">重新开始</button>
+                </div>
+            </div>
+            <div class="canvas-container">
+                <canvas id="game-canvas"></canvas>
+                <div id="aiming-line" class="aiming-line"></div>
+            </div>
+            <div class="next-bubble">
+                <span>下一个:</span>
+                <canvas id="next-canvas" width="50" height="50"></canvas>
+            </div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="modal">
+                <h2>游戏暂停</h2>
+                <div class="menu-buttons">
+                    <button id="resume-btn" class="btn primary">继续游戏</button>
+                    <button id="pause-restart-btn" class="btn secondary">重新开始</button>
+                    <button id="menu-btn" class="btn secondary">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 胜利界面 -->
+        <div id="win-screen" class="screen overlay">
+            <div class="modal">
+                <h2>🎉 恭喜过关！</h2>
+                <div class="result-stats">
+                    <p>关卡 <span id="win-level">1</span> 完成</p>
+                    <p>得分: <span id="win-score">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="next-level-btn" class="btn primary">下一关</button>
+                    <button id="win-restart-btn" class="btn secondary">重新开始</button>
+                    <button id="win-menu-btn" class="btn secondary">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 失败界面 -->
+        <div id="lose-screen" class="screen overlay">
+            <div class="modal">
+                <h2>💔 游戏结束</h2>
+                <div class="result-stats">
+                    <p>关卡 <span id="lose-level">1</span></p>
+                    <p>最终得分: <span id="lose-score">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="lose-restart-btn" class="btn primary">重新开始</button>
+                    <button id="lose-menu-btn" class="btn secondary">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/bubble.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/elimination.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
